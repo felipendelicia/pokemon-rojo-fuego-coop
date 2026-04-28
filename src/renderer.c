@@ -19,29 +19,44 @@ bool renderer_init(struct Renderer *r) {
     );
     if (!r->window) {
         fprintf(stderr, "renderer: SDL_CreateWindow: %s\n", SDL_GetError());
-        return false;
+        goto fail_window;
     }
 
     r->sdl = SDL_CreateRenderer(r->window, -1,
         SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
     if (!r->sdl) {
         fprintf(stderr, "renderer: SDL_CreateRenderer: %s\n", SDL_GetError());
-        return false;
+        goto fail_renderer;
     }
 
     r->tex_p1 = SDL_CreateTexture(r->sdl,
         SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING,
         GBA_WIDTH, GBA_HEIGHT);
+    if (!r->tex_p1) {
+        fprintf(stderr, "renderer: SDL_CreateTexture p1: %s\n", SDL_GetError());
+        goto fail_tex;
+    }
+
     r->tex_p2 = SDL_CreateTexture(r->sdl,
         SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING,
         GBA_WIDTH, GBA_HEIGHT);
-
-    if (!r->tex_p1 || !r->tex_p2) {
-        fprintf(stderr, "renderer: SDL_CreateTexture: %s\n", SDL_GetError());
-        return false;
+    if (!r->tex_p2) {
+        fprintf(stderr, "renderer: SDL_CreateTexture p2: %s\n", SDL_GetError());
+        goto fail_tex;
     }
 
     return true;
+
+fail_tex:
+    if (r->tex_p1) { SDL_DestroyTexture(r->tex_p1); r->tex_p1 = NULL; }
+    SDL_DestroyRenderer(r->sdl);
+    r->sdl = NULL;
+fail_renderer:
+    SDL_DestroyWindow(r->window);
+    r->window = NULL;
+fail_window:
+    SDL_QuitSubSystem(SDL_INIT_VIDEO);
+    return false;
 }
 
 void renderer_present(struct Renderer *r,
