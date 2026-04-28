@@ -54,6 +54,11 @@ int main(int argc, char *argv[]) {
             if (ev.type == SDL_QUIT) running = false;
             if (ev.type == SDL_KEYDOWN &&
                 ev.key.keysym.sym == SDLK_ESCAPE) running = false;
+            if (ev.type == SDL_KEYDOWN &&
+                ev.key.keysym.sym == SDLK_TAB) {
+                sync_trade_pokemon(&p1, &p2, 0, 0);
+                printf("Trade: Pokemon slot 0 swapped between P1 and P2\n");
+            }
         }
 
         const uint8_t *kb = SDL_GetKeyboardState(NULL);

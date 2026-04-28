@@ -48,3 +48,27 @@ void sync_update(struct Emulator *emu_p1, struct Emulator *emu_p2) {
         sync_clear_partner(emu_p2);
     }
 }
+
+void sync_trade_pokemon(struct Emulator *emu_src,
+                        struct Emulator *emu_dst,
+                        int src_slot,
+                        int dst_slot)
+{
+    uint32_t src_base = FR_PARTY_BASE + (uint32_t)src_slot * FR_PARTY_POKEMON_SIZE;
+    uint32_t dst_base = FR_PARTY_BASE + (uint32_t)dst_slot * FR_PARTY_POKEMON_SIZE;
+
+    uint8_t buf_src[FR_PARTY_POKEMON_SIZE];
+    uint8_t buf_dst[FR_PARTY_POKEMON_SIZE];
+
+    for (uint32_t i = 0; i < FR_PARTY_POKEMON_SIZE; i++)
+        buf_src[i] = emulator_read8(emu_src, src_base + i);
+
+    for (uint32_t i = 0; i < FR_PARTY_POKEMON_SIZE; i++)
+        buf_dst[i] = emulator_read8(emu_dst, dst_base + i);
+
+    for (uint32_t i = 0; i < FR_PARTY_POKEMON_SIZE; i++)
+        emulator_write8(emu_src, src_base + i, buf_dst[i]);
+
+    for (uint32_t i = 0; i < FR_PARTY_POKEMON_SIZE; i++)
+        emulator_write8(emu_dst, dst_base + i, buf_src[i]);
+}

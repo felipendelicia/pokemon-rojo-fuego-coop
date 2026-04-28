@@ -37,3 +37,13 @@ void sync_read_player(const struct Emulator *emu, PlayerState *out);
 void sync_inject_partner(struct Emulator *emu, const PlayerState *partner);
 void sync_clear_partner(struct Emulator *emu);
 void sync_update(struct Emulator *emu_p1, struct Emulator *emu_p2);
+
+/* Pokemon trade — FireRed USA v1.0 */
+#define FR_PARTY_BASE         0x02024284u  /* gPlayerParty[0] */
+#define FR_PARTY_POKEMON_SIZE 0x64u        /* sizeof(struct Pokemon) = 100 bytes */
+#define FR_PARTY_COUNT_ADDR   0x02024029u  /* gPlayerPartyCount */
+
+void sync_trade_pokemon(struct Emulator *emu_src,
+                        struct Emulator *emu_dst,
+                        int src_slot,
+                        int dst_slot);
