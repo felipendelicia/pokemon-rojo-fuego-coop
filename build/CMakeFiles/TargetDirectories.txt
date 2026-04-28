@@ -1,0 +1,9 @@
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/CMakeFiles/pokemon-coop.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/CMakeFiles/test.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/CMakeFiles/edit_cache.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/CMakeFiles/rebuild_cache.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/CMakeFiles/test_input.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/CMakeFiles/test_sync.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/CMakeFiles/test.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/CMakeFiles/edit_cache.dir
+/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/CMakeFiles/rebuild_cache.dir

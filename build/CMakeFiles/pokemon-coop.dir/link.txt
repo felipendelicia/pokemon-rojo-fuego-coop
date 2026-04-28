@@ -1,0 +1,1 @@
+/usr/bin/cc -O0 -g "CMakeFiles/pokemon-coop.dir/src/main.c.o" "CMakeFiles/pokemon-coop.dir/src/emulator.c.o" "CMakeFiles/pokemon-coop.dir/src/renderer.c.o" "CMakeFiles/pokemon-coop.dir/src/input.c.o" "CMakeFiles/pokemon-coop.dir/src/audio.c.o" "CMakeFiles/pokemon-coop.dir/src/sync.c.o" -o pokemon-coop  /usr/lib/x86_64-linux-gnu/libSDL2.so /usr/lib/x86_64-linux-gnu/libmgba.so -lm 

@@ -1,0 +1,35 @@
+Start testing: Apr 27 21:59 -03
+----------------------------------------------------------
+1/2 Testing: test_input
+1/2 Test: test_input
+Command: "/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/test_input"
+Directory: /home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests
+"test_input" start time: Apr 27 21:59 -03
+Output:
+----------------------------------------------------------
+test_input: all passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_input" end time: Apr 27 21:59 -03
+"test_input" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: test_sync
+2/2 Test: test_sync
+Command: "/home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests/test_sync"
+Directory: /home/felipe/Documents/Repositories/pokemon-rojo-fuego-remastered/build/tests
+"test_sync" start time: Apr 27 21:59 -03
+Output:
+----------------------------------------------------------
+test_sync: all passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_sync" end time: Apr 27 21:59 -03
+"test_sync" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Apr 27 21:59 -03

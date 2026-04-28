@@ -4,8 +4,8 @@
 
 struct Emulator;
 
-/* FireRed USA v1.0 RAM addresses */
-#define FR_OBJECT_EVENTS_BASE  0x02036E28u
+/* FireRed RAM addresses — confirmadas por memory scan */
+#define FR_OBJECT_EVENTS_BASE  0x02036E38u
 #define FR_OBJECT_EVENT_SIZE   0x24u
 #define FR_PLAYER_SLOT         0
 #define FR_COOP_SLOT           15
@@ -19,9 +19,7 @@ struct Emulator;
 #define OE_CURRENT_X           0x10u  /* s16 */
 #define OE_CURRENT_Y           0x12u  /* s16 */
 
-/* Map location */
-#define FR_MAP_GROUP_ADDR      0x02036DFCu  /* u8 */
-#define FR_MAP_NUM_ADDR        0x02036DFEu  /* u8 */
+/* Map location leída del mismo ObjectEvent (no addresses separadas) */
 
 /* Sprite of co-op partner: male hero sprite index */
 #define FR_P2_GRAPHICS_ID      0x10u
@@ -47,3 +45,7 @@ void sync_trade_pokemon(struct Emulator *emu_src,
                         struct Emulator *emu_dst,
                         int src_slot,
                         int dst_slot);
+
+/* Memory scanner — para encontrar addresses correctas de cualquier versión del ROM */
+void sync_scan_snapshot(const struct Emulator *emu); /* F1: captura estado */
+void sync_scan_find(const struct Emulator *emu);     /* F2: encuentra qué cambió */

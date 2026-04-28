@@ -1,0 +1,1 @@
+/usr/bin/cc -O0 -g CMakeFiles/test_input.dir/test_input.c.o CMakeFiles/test_input.dir/__/src/input.c.o -o test_input  /usr/lib/x86_64-linux-gnu/libSDL2.so 

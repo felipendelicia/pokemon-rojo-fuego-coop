@@ -1,12 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <stdarg.h>
 #include <SDL2/SDL.h>
+#include <mgba/core/log.h>
 #include "emulator.h"
 #include "renderer.h"
 #include "input.h"
 #include "audio.h"
 #include "sync.h"
+
+/* Silencia los logs internos de mGBA (DMA, BIOS SWI, etc.) */
+static void silent_log(struct mLogger *logger, int cat,
+                       enum mLogLevel level, const char *fmt, va_list args) {
+    (void)logger; (void)cat; (void)level; (void)fmt; (void)args;
+}
+static struct mLogger silent_logger = { .log = silent_log };
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
@@ -14,6 +23,8 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     const char *rom = argv[1];
+
+    mLogSetDefaultLogger(&silent_logger);
 
     struct Emulator p1, p2;
     if (!emulator_init(&p1, rom, "save_p1.sav")) return 1;
@@ -57,7 +68,17 @@ int main(int argc, char *argv[]) {
             if (ev.type == SDL_KEYDOWN &&
                 ev.key.keysym.sym == SDLK_TAB) {
                 sync_trade_pokemon(&p1, &p2, 0, 0);
-                printf("Trade: Pokemon slot 0 swapped between P1 and P2\n");
+                fprintf(stderr, "Trade: Pokemon slot 0 swapped\n");
+            }
+            if (ev.type == SDL_KEYDOWN &&
+                ev.key.keysym.sym == SDLK_F1) {
+                fprintf(stderr, "[SCAN] Capturando P1...\n");
+                sync_scan_snapshot(&p1);
+            }
+            if (ev.type == SDL_KEYDOWN &&
+                ev.key.keysym.sym == SDLK_F2) {
+                fprintf(stderr, "[SCAN] Buscando en P1...\n");
+                sync_scan_find(&p1);
             }
         }
 

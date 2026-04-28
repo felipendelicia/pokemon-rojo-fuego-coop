@@ -1,0 +1,1 @@
+/usr/bin/cc -O0 -g CMakeFiles/test_sync.dir/test_sync.c.o -o test_sync 
